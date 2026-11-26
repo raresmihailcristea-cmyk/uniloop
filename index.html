@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uniloops — Encrypted Local Sync & Deck for Apple Devices</title>
+  <meta name="description" content="Link your Mac, iPhone, and iPad directly over Wi-Fi, VPN, or BLE with end-to-end encryption — resumable file transfers, two-way folder sync, clipboard bridge, and Deck.">
+  <style>
+    :root { --bg: #ffffff; --fg: #111114; --muted: #5a5a66; --card: #f5f5f7; --border: rgba(0,0,0,0.08); --accent: #0071e3; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0b0b0e; --fg: #f5f5f7; --muted: #a1a1aa; --card: #16161c; --border: rgba(255,255,255,0.1); --accent: #2997ff; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; background: var(--bg); color: var(--fg); line-height: 1.6; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 48px 24px 72px; }
+    nav { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 40px; font-size: 14px; }
+    nav a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    h1 { font-size: clamp(32px, 5vw, 44px); letter-spacing: -0.025em; margin: 0 0 14px; line-height: 1.12; }
+    .lead { font-size: 19px; color: var(--muted); max-width: 62ch; margin: 0 0 32px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 28px 0; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .card h3 { margin: 0 0 6px; font-size: 16px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="index.html">Uniloops</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="privacy-choices.html">Privacy Choices</a>
+      <a href="compliance.html">EU DSA &amp; Legal</a>
+    </nav>
+    <h1>Encrypted Local Sync &amp; Deck</h1>
+    <p class="lead">Uniloops links your Mac, iPhone, and iPad directly over Wi-Fi, private VPN, or Bluetooth Low Energy — end-to-end encrypted, with zero accounts and zero cloud servers.</p>
+    <div class="grid">
+      <div class="card"><h3>Resumable File Transfers</h3><p>Transfer files of any type with encrypted 256 KiB chunking and automatic resume across reconnects.</p></div>
+      <div class="card"><h3>Two-Way Folder Sync</h3><p>Mirror a selected folder between Mac and iPhone/iPad with deterministic conflict preservation.</p></div>
+      <div class="card"><h3>Smart Clipboard Bridge</h3><p>Sync text and links safely with automatic 60-second expiry and OTP verification code redaction.</p></div>
+      <div class="card"><h3>Customizable Deck</h3><p>Control Apple Music, system volume, screenshots, URLs, and Apple Shortcuts from your paired device.</p></div>
+      <div class="card"><h3>Browser Drop &amp; BLE</h3><p>Share files over LAN via Browser Drop or exchange encrypted notes off-grid over Bluetooth Low Energy.</p></div>
+      <div class="card"><h3>100% Local-First</h3><p>Mutual Ed25519 identity keys, ephemeral X25519 forward secrecy, and ChaChaPoly AEAD encryption.</p></div>
+    </div>
+    <footer>
+      <p>&copy; 2026 Rareș-Mihail Cristea. Universal app for macOS 14+ and iOS/iPadOS 17+.</p>
+      <p>
+        <a href="support.html">Support</a> &middot;
+        <a href="privacy.html">Privacy Policy</a> &middot;
+        <a href="privacy-choices.html">User Privacy Choices</a> &middot;
+        <a href="compliance.html">Compliance &amp; Accessibility</a> &middot;
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
