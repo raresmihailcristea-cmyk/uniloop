@@ -17,6 +17,7 @@
     h2 { font-size: 20px; margin-top: 28px; }
     .muted { color: var(--muted); font-size: 14px; }
     a { color: var(--accent); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
   </style>
 </head>
 <body>
@@ -28,23 +29,55 @@
       <a href="privacy-choices.html">Privacy Choices</a>
       <a href="compliance.html">EU DSA &amp; Legal</a>
     </nav>
-    <h1>Privacy Policy</h1>
-    <p class="muted">Effective Date: November 26, 2026 &middot; App: Uniloops (<code>ro.uniloop.app</code>)</p>
-    <h2>1. Summary — Data Not Collected</h2>
-    <p>Uniloops is designed from the ground up to operate <strong>100% locally on your devices</strong>. We do not operate user accounts, cloud storage servers, analytics pipelines, advertising SDKs, or behavioral tracking. We do not collect, sell, share, or transmit your personal data to the developer or to third parties.</p>
-    <h2>2. End-to-End Encrypted Peer-to-Peer Transfers</h2>
-    <p>All files, synchronized folders, clipboard items, scratchpad notes, and Deck commands are transmitted directly between devices that you explicitly pair using mutual Ed25519 device authentication, ephemeral X25519 key agreement, and ChaChaPoly AEAD encryption. Cryptographic keys remain stored locally in your Apple Keychain.</p>
-    <h2>3. Optional Permissions</h2>
+    <h1>Uniloops Privacy Policy</h1>
+    <p class="muted">Effective Date: December 1, 2026 &middot; App: Uniloops (<code>ro.uniloop.app</code>) &middot; Developer: Rareș-Mihail Cristea</p>
+
+    <h2>1. Data Not Collected by the Developer</h2>
+    <p>Uniloops is local-first. The developer does not operate user accounts, cloud storage, analytics, advertising SDKs, or behavioral tracking. The developer does not collect, sell, or share personal data for marketing. No personal content is transmitted to the developer by the application.</p>
+    <p>&ldquo;Local-first&rdquo; does not mean that every optional transport is direct or that no other party ever processes network traffic. The sections below describe those cases explicitly.</p>
+
+    <h2>2. Pairing and End-to-End Encryption</h2>
+    <p>Paired Uniloops devices authenticate with Ed25519 identities, ephemeral X25519 key agreement, and ChaChaPoly AEAD. Files, Folder Sync content, clipboard items, Scratchpad notes, and Deck commands are encrypted before transport. Cryptographic keys are stored in Apple Keychain when available, with a local permission-restricted (<code>0600</code>) fallback for unsigned or command-line environments.</p>
+    <p>Bluetooth LE uses signed identities and sealed packets. An optional WebSocket relay also uses sealed, authenticated application packets; relay chunking is reassembled and authenticated before processing.</p>
+
+    <h2>3. Optional Self-Hosted Relay</h2>
+    <p>If you explicitly configure a self-hosted WebSocket relay, that relay and its operator can process:</p>
     <ul>
-      <li><strong>Local Network &amp; Bluetooth:</strong> Used strictly to discover and connect to your paired devices.</li>
-      <li><strong>Camera (iOS):</strong> Used exclusively on-device to scan pairing QR codes.</li>
-      <li><strong>Contacts (Optional):</strong> Accessed only if explicitly enabled by you in Settings to look up contacts from a paired device; never uploaded or shared externally.</li>
-      <li><strong>Files &amp; Folders:</strong> Accessed only for files you choose to send, incoming downloads, and the specific Sync folder you authorize.</li>
+      <li>IP addresses, connection times, and ordinary network metadata;</li>
+      <li>blinded routing topics and sealed packet sizes;</li>
+      <li>encrypted payloads that the relay cannot decrypt through the application protocol.</li>
     </ul>
-    <h2>4. In-App Purchases &amp; Subscriptions</h2>
-    <p>All purchases and subscriptions are processed exclusively by Apple via StoreKit 2. We never receive or store your payment card or billing details.</p>
-    <h2>5. Contact</h2>
-    <p>Questions about privacy? Contact Rareș-Mihail Cristea at <a href="mailto:rares.cristea@ymail.com">rares.cristea@ymail.com</a>.</p>
+    <p>The relay is controlled by you or its operator, not by the developer. Users should review the relay operator&rsquo;s own logging and retention practices. Non-loopback server binding requires <code>UNILOOP_RELAY_TOKEN</code>; production deployment additionally requires TLS through a reverse proxy.</p>
+
+    <h2>4. Browser Drop</h2>
+    <p>Browser Drop is an optional, time-limited local-network feature for exchanging files with a browser. It uses <strong>unencrypted HTTP</strong>, not end-to-end encryption. The six-digit PIN and file contents can be visible to someone able to observe or join the local network. Use it only on a trusted network, for non-sensitive files, and stop the session after use.</p>
+
+    <h2>5. LocalSend and Other Destinations</h2>
+    <p>LocalSend interoperability, when exposed as an experimental/Core capability, sends files to the LocalSend peer selected by the user over that peer&rsquo;s HTTP or HTTPS protocol. That recipient is a separate application and may have a different privacy policy. No recipient receives content until the user initiates the transfer.</p>
+
+    <h2>6. Clipboard and Universal Clipboard</h2>
+    <p>Automatic Uniloops clipboard synchronization can be disabled. Sensitive clipboard content uses local-only, expiring pasteboard options where supported. Ordinary clipboard content written to the system pasteboard may also become available through Apple&rsquo;s Universal Clipboard/Continuity to compatible devices associated with your Apple Account. This behavior is controlled by the operating system and your Apple settings.</p>
+    <p>Clipboard history and application stores are kept locally. One-time codes and content marked as concealed are excluded from automatic synchronization unless you explicitly enable sensitive clipboard sharing.</p>
+
+    <h2>7. Optional Permissions</h2>
+    <ul>
+      <li><strong>Local Network &amp; Bluetooth:</strong> Discover and connect to peers and optional transports. On local Wi-Fi, Bonjour (<code>_uniloop._tcp</code>) advertises the device&rsquo;s stable local <code>DeviceId</code> in its TXT record so paired devices can recognize it on the LAN; this identifier is visible to other hosts on the same local network (accepted LAN discovery trade-off).</li>
+      <li><strong>Camera (iOS):</strong> Scan pairing QR codes on-device.</li>
+      <li><strong>Contacts:</strong> Search contacts for a paired device only when the relevant sharing permission and operating-system access are enabled.</li>
+      <li><strong>Photos:</strong> List, read, or save photos only for user-requested operations and operating-system permissions.</li>
+      <li><strong>Microphone &amp; Speech Recognition:</strong> Transcribe user-initiated dictation using Apple&rsquo;s frameworks.</li>
+      <li><strong>Files &amp; Folders:</strong> Access user-selected content, the configured Sync folder, incoming downloads, and Share Extension staging.</li>
+    </ul>
+
+    <h2>8. Local Storage and Retention</h2>
+    <p>Trust settings, pending outbox items, Scratchpad content, sync manifests, and timeline data are stored locally and encrypted by the application&rsquo;s LocalVault where supported. Files selected for synchronization and received files remain in user-visible locations until you delete them. Emergency Wipe removes application trust and encrypted application stores; it intentionally does not erase user documents or received/synced content.</p>
+    <p>Share Extension items remain queued until delivered or expired. Temporary transfer and upload data is cleaned after completion, failure, cancellation, or expiry.</p>
+
+    <h2>9. Purchases and Subscriptions</h2>
+    <p>Purchases and subscriptions are processed by Apple through StoreKit 2. The developer does not receive payment-card or billing details. The 16-day trial is based on the signed App Store original-download transaction when App Store enforcement is active; an unverified local first-launch timestamp does not independently unlock Pro in those builds.</p>
+
+    <h2>10. Privacy Choices and Contact</h2>
+    <p>You can unpair devices, disable clipboard synchronization, avoid optional relay/Browser Drop/LocalSend transports, revoke operating-system permissions, and request Emergency Wipe (see <a href="privacy-choices.html">Privacy Choices</a>). For privacy questions or deletion/access requests concerning developer-held correspondence, contact Rareș-Mihail Cristea at <a href="mailto:rares.cristea@ymail.com">rares.cristea@ymail.com</a>.</p>
   </div>
 </body>
 </html>
