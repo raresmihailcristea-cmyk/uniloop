@@ -30,7 +30,7 @@
       <a href="compliance.html">EU DSA &amp; Legal</a>
     </nav>
     <h1>Uniloops Privacy Policy</h1>
-    <p class="muted">Effective Date: December 1, 2026 &middot; App: Uniloops (<code>ro.uniloop.app</code>) &middot; Developer: Rareș-Mihail Cristea</p>
+    <p class="muted">Effective Date: December 4, 2026 &middot; App: Uniloops (<code>ro.uniloop.app</code>) &middot; Developer: Rareș-Mihail Cristea</p>
 
     <h2>1. Data Not Collected by the Developer</h2>
     <p>Uniloops is local-first. The developer does not operate user accounts, cloud storage, analytics, advertising SDKs, or behavioral tracking. The developer does not collect, sell, or share personal data for marketing. No personal content is transmitted to the developer by the application.</p>
@@ -50,7 +50,7 @@
     <p>The relay is controlled by you or its operator, not by the developer. Users should review the relay operator&rsquo;s own logging and retention practices. Non-loopback server binding requires <code>UNILOOP_RELAY_TOKEN</code>; production deployment additionally requires TLS through a reverse proxy.</p>
 
     <h2>4. Browser Drop</h2>
-    <p>Browser Drop is an optional, time-limited local-network feature for exchanging files with a browser. It uses <strong>unencrypted HTTP</strong>, not end-to-end encryption. The six-digit PIN and file contents can be visible to someone able to observe or join the local network. Use it only on a trusted network, for non-sensitive files, and stop the session after use.</p>
+    <p>Browser Drop is an optional, time-limited local-network feature for exchanging files with a browser (configurable 5 min to 24 h expiry and optional download/burn-after-read cap). It uses <strong>unencrypted HTTP</strong>, not end-to-end encryption. Exposing non-sensitive Scratchpad notes over Browser Drop is disabled by default and requires explicit opt-in per session. The six-digit PIN and transferred contents can be visible to someone able to observe or join the local network. Use it only on a trusted network, for non-sensitive content, and stop the session after use.</p>
 
     <h2>5. LocalSend and Other Destinations</h2>
     <p>LocalSend interoperability, when exposed as an experimental/Core capability, sends files to the LocalSend peer selected by the user over that peer&rsquo;s HTTP or HTTPS protocol. That recipient is a separate application and may have a different privacy policy. No recipient receives content until the user initiates the transfer.</p>
@@ -64,7 +64,7 @@
       <li><strong>Local Network &amp; Bluetooth:</strong> Discover and connect to peers and optional transports. On local Wi-Fi, Bonjour (<code>_uniloop._tcp</code>) advertises the device&rsquo;s stable local <code>DeviceId</code> in its TXT record so paired devices can recognize it on the LAN; this identifier is visible to other hosts on the same local network (accepted LAN discovery trade-off).</li>
       <li><strong>Camera (iOS):</strong> Scan pairing QR codes on-device.</li>
       <li><strong>Contacts:</strong> Search contacts for a paired device only when the relevant sharing permission and operating-system access are enabled.</li>
-      <li><strong>Photos:</strong> List, read, or save photos only for user-requested operations and operating-system permissions.</li>
+      <li><strong>Photos:</strong> List, read, save, or perform user-configured incremental Photo Album Auto-Backup directly over end-to-end encryption to the user&rsquo;s paired Mac (tracking backed-up asset IDs locally in encrypted LocalVault).</li>
       <li><strong>Microphone &amp; Speech Recognition:</strong> Transcribe user-initiated dictation using Apple&rsquo;s frameworks.</li>
       <li><strong>Files &amp; Folders:</strong> Access user-selected content, the configured Sync folder, incoming downloads, and Share Extension staging.</li>
     </ul>
