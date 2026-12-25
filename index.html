@@ -24,7 +24,50 @@
     .card p { margin: 0; color: var(--muted); font-size: 14px; }
     footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
     footer a { color: var(--accent); text-decoration: none; }
+      .sya-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 32px; justify-content: flex-start; }
+    .sya-cta-primary { display: inline-flex; align-items: center; min-height: 44px; padding: 11px 20px; border-radius: 12px; background: var(--accent); color: #ffffff; text-decoration: none; font-weight: 700; font-size: 14px; transition: transform 160ms ease-out; }
+    .sya-cta-primary:active { transform: scale(0.97); }
+    .sya-cta-secondary { display: inline-flex; align-items: center; min-height: 44px; padding: 11px 18px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); color: inherit; text-decoration: none; font-weight: 600; font-size: 14px; transition: transform 160ms ease-out; }
+    .sya-cta-secondary:active { transform: scale(0.97); }
   </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Uniloops",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS 14+, iOS 17+, iPadOS 17+",
+  "url": "https://raresmihailcristea-cmyk.github.io/uniloop/",
+  "downloadUrl": "https://apps.apple.com/app/id6839615198",
+  "sameAs": [
+    "https://apps.apple.com/app/id6839615198"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Rares-Mihail Cristea"
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Uniloops Pro Monthly",
+      "price": "4.99",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "Uniloops Pro Yearly",
+      "price": "34.99",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "Uniloops Lifetime Pass",
+      "price": "79.99",
+      "priceCurrency": "USD"
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <div class="wrap">
@@ -37,6 +80,11 @@
     </nav>
     <h1>Encrypted Local Sync &amp; Deck</h1>
     <p class="lead">Uniloops links your Mac, iPhone, and iPad directly over Wi-Fi, private VPN, or Bluetooth Low Energy — end-to-end encrypted, with zero accounts and zero cloud servers.</p>
+    <!-- SYA_APPSTORE_CTA -->
+    <div class="sya-cta-row">
+      <a class="sya-cta-primary" href="https://apps.apple.com/app/id6839615198?ct=site-hero&amp;mt=8">Download on the App Store →</a>
+      <a class="sya-cta-secondary" href="compare.html">Compare Alternatives (2026)</a>
+    </div>
     <div class="grid">
       <div class="card"><h3>Resumable File Transfers</h3><p>Transfer files of any type with encrypted 256 KiB chunking and automatic resume across reconnects.</p></div>
       <div class="card"><h3>Two-Way Folder Sync</h3><p>Mirror a selected folder between Mac and iPhone/iPad with deterministic conflict preservation.</p></div>
